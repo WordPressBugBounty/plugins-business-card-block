@@ -1,12 +1,16 @@
 <?php
 
-namespace BCB;
+namespace BusinessCardBlock;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 class Init {
     /**
-     * Block names registered by this plugin (free + any enabled pro blocks).
-     * Populated in onInit() and reused to restrict the bcb editor to just
-     * these blocks via the allowed_block_types_all filter.
+     * Block names registered by this plugin, plus any Business Card Block Pro adds.
+     * Populated in onInit(). A card post can hold any block: the editor of the
+     * bcb post type is not limited to these.
      *
      * @var string[]
      */
@@ -15,7 +19,6 @@ class Init {
     function __construct() {
         add_action( 'init', [ $this, 'onInit' ] );
         add_filter( 'block_categories_all', [ $this, 'registerBlockCategory' ] );
-        add_filter( 'allowed_block_types_all', [ $this, 'restrictBcbBlocks' ], 10, 2 );
     }
 
     /**
@@ -59,7 +62,7 @@ class Init {
 		);
 
 		foreach ( array_unique( array_filter( $handles ) ) as $handle ) {
-			wp_set_script_translations( $handle, 'business-card-block', BCB_DIR_PATH . 'languages' );
+			wp_set_script_translations( $handle, 'business-card-block', BUSINESS_CARD_BLOCK_DIR_PATH . 'languages' );
 		}
 	}
 
@@ -68,41 +71,24 @@ class Init {
 	if ( ! is_array( $disabled ) ) {
 		$disabled = [];
 	}
-	self::set_script_translations( register_block_type( BCB_DIR_PATH . '/build/blocks/card' ) );
-	$this->registeredBlocks[] = 'business/card';
-	if ( function_exists( 'bcbIsPremium' ) && bcbIsPremium() ) {
-		$pro_blocks = [
-			// Not built yet: the is_dir() guard below skips them, so these two are
-			// inert placeholders rather than broken registrations.
-			'team'              => 'business/team',
-			'testimonial'       => 'business/testimonial',
-			'realestate-card'   => 'business/realestate-card',
-			'doctor-card'       => 'business/doctor-card',
-			'restaurant-card'   => 'business/restaurant-card',
-			'lawyer-card'       => 'business/lawyer-card',
-			'photographer-card' => 'business/photographer-card',
-			'fitness-card'      => 'business/fitness-card',
-			'salon-card'        => 'business/salon-card',
-			'construction-card' => 'business/construction-card',
-			'saas-founder-card' => 'business/saas-founder-card',
-			'tutor-card'        => 'business/tutor-card',
-			'automotive-card'   => 'business/automotive-card',
-			'barber-card'       => 'business/barber-card',
-			'architect-card'    => 'business/architect-card',
-			'vet-card'          => 'business/vet-card',
-		];
-
-		foreach ( $pro_blocks as $dir => $block_name ) {
-			if ( in_array( $block_name, $disabled, true ) ) {
-				continue;
-			}
-			if ( ! is_dir( BCB_DIR_PATH . '/build/blocks/' . $dir ) ) {
-				continue;
-			}
-			self::set_script_translations( register_block_type( BCB_DIR_PATH . '/build/blocks/' . $dir ) );
-			$this->registeredBlocks[] = $block_name;
-		}
+	// The block is named business/card (build/blocks/card/block.json). Saved
+	// posts refer to blocks by name, so it is kept for existing cards.
+	// Without build/ (a source copy that was never built) there is nothing to
+	// register: WordPress would take the missing folder's path for a block name.
+	// Enqueue::missingBuildNotice() says what to do.
+	if ( file_exists( BUSINESS_CARD_BLOCK_DIR_PATH . 'build/blocks/card/block.json' ) ) {
+		self::set_script_translations( register_block_type( BUSINESS_CARD_BLOCK_DIR_PATH . '/build/blocks/card' ) );
+		$this->registeredBlocks[] = 'business/card';
 	}
+	/**
+	 * Lets Business Card Block Pro, a separate plugin, register its own card
+	 * blocks. Each entry it returns is a block name it registered; with nothing
+	 * hooked in, this plugin registers the Business Card block alone.
+	 *
+	 * @param string[] $blocks   Block names registered so far.
+	 * @param string[] $disabled Block names switched off on the Blocks screen.
+	 */
+	$this->registeredBlocks = array_values( array_unique( (array) apply_filters( 'business_card_block_register_blocks', $this->registeredBlocks, $disabled ) ) );
 
 
 	$menuIcon = "<svg fill='#ffffff' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
@@ -120,6 +106,8 @@ class Init {
 			<path d='M287.289,344h-74.31c-5.89,0-10.667,4.775-10.667,10.667s4.777,10.667,10.667,10.667h74.31 c5.89,0,10.667-4.775,10.667-10.667S293.179,344,287.289,344z' />
 		</svg>";
 
+		// "bcb" is short, but every card ever saved is stored under it, so it
+		// is kept for existing cards.
 		register_post_type('bcb', [
 			'labels' => [
 				'name'          => __('Business Cards', 'business-card-block'),
@@ -151,22 +139,4 @@ class Init {
 		]);
 
 	}
-
-	/**
-	 * Restrict the bcb editor to only the Business Card blocks this plugin
-	 * registers, so the curated template chooser stays the only entry point and
-	 * users can't drop unrelated core blocks into a card post.
-	 *
-	 * @param bool|string[]            $allowed Current allow-list (or true for all).
-	 * @param \WP_Block_Editor_Context $context Editor context.
-	 * @return bool|string[]
-	 */
-	function restrictBcbBlocks( $allowed, $context ) {
-		if ( empty( $context->post ) || 'bcb' !== $context->post->post_type ) {
-			return $allowed;
-		}
-
-		return $this->registeredBlocks;
-	}
-
 }

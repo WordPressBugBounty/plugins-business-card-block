@@ -1,13 +1,13 @@
-=== Business Card Block – present your team and contact info in style ===
-Contributors: bplugins, abuhayat, asadsuzan, freemius,asaduzzamansuzan
+=== Business Card Block ===
+Contributors: bplugins, abuhayat, asadsuzan
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: business card, vcard, qr code, contact card, gutenberg block
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 2.1.9
+Tested up to: 7.2
+Stable tag: 2.2.1
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Build a digital business card with a scannable QR code, a downloadable vCard and tap-to-call contact links. No CSS needed.
 
@@ -58,13 +58,15 @@ Each card can output Schema.org structured data describing the name, job title, 
 
 = Design it without writing CSS =
 
-Choose a layout, then set widths, padding, alignment, backgrounds and text and icon colours from the block sidebar. Add a profile photo and a company logo with mask shapes and shadow styles, and switch on entrance animations with control over duration, delay and stagger.
+Choose one of five layouts, then set widths, padding, alignment, backgrounds and text and icon colours from the block sidebar. Add a profile photo and a company logo with mask shapes and shadow styles, and switch on entrance animations with control over duration, delay and stagger.
 
-= Free version includes =
+= Everything in this plugin is free =
 
-* One Business Card block with five layouts: Default, Minimal QR, Theme 1, Theme 2 and Theme 3.
+Nothing in Business Card Block is locked, limited or time-limited, and it contains no licence check.
+
+* One Business Card block with five layouts: Default, Minimal QR and Themes 1 to 3.
 * Name, job title, company, tagline, profile photo and company logo.
-* Ten contact types: Address, Phone, Email, Website, WhatsApp, Telegram, Skype, IMO, WeChat, and a free-form option.
+* Eleven contact types: Address, Phone, Email, Website, WhatsApp, Telegram, Skype, IMO, WeChat, Company, and a free-form option.
 * Clickable contact actions, with copy-to-clipboard for the apps that have no web link.
 * QR code with a choice of what it encodes, plus size, error-correction level, an optional label and caption, and an optional centre mark using your initials or logo.
 * Three QR presentations: standard, inside the card; a corner icon that opens the code over the whole card; or an interactive flip that turns the card over — each with its own placement options.
@@ -73,17 +75,23 @@ Choose a layout, then set widths, padding, alignment, backgrounds and text and i
 * Shortcode support, including attributes for reusing one card with a different design or contact value.
 * An Elementor widget, loaded only when Elementor is active.
 * Five entrance animations — Reveal, Slide, Flip, Polaroid and Zoom — with duration, delay, stagger and easing controls.
-* Backgrounds using solid colours, gradients or images, plus padding, alignment, separators, and name, title, company and contact colours.
+* Backgrounds using solid colours, gradients or images, plus padding, alignment, separators and Theme 3's sidebar background.
+* Colours for the name, title, company, tagline and contact text, and contact icon sizes and colours.
 * Five avatar mask shapes (circle, squircle, hexagon, blob, diamond), three shadow styles, a zoom hover effect, a monochrome mode for the logo, and overlap or stack branding layouts.
 * A Business Cards screen for managing saved cards, and a blocks manager for turning individual card blocks on and off.
 
 == Business Card Block Pro ==
 
-The free version builds a complete, publishable card. Pro is for when the design has to match a brand exactly, or when you want a layout already shaped for your industry.
+Business Card Block Pro is a separate download from bPlugins. It adds more designs and finer styling to the Business Card:
 
-= More designs =
+* **Themes 4 to 8**, five more layouts.
+* **Typography** for the name, title, company, tagline and contact text — family, size, weight and spacing, with separate desktop, tablet and mobile sizes.
+* **Borders, radius and box shadows** on the card.
+* **Section styling** for its own layouts — Theme 8's header and top background, and the decorative shape colours of Themes 4 to 7.
+* **Social icon styling** — size and colour.
+* **Download button styling** — position, typography, colours, border, radius and padding.
 
-Pro adds Themes 4 to 8, plus fourteen industry card blocks — each one a purpose-built version of the Business Card:
+And fourteen profession card blocks — each one a purpose-built version of the Business Card, with its own layout and colour presets:
 
 * **Real Estate Agent** — realtors and brokers.
 * **Doctor / Medical** — physicians, dentists and clinics.
@@ -100,23 +108,7 @@ Pro adds Themes 4 to 8, plus fourteen industry card blocks — each one a purpos
 * **Salon / Beauty** — hairstylists, nail techs, estheticians and day spas.
 * **Attorney / Legal** — law firms, solo attorneys and legal counsel.
 
-= Finer design control =
-
-* **Typography** for the name, title, company, tagline and contact text — family, size, weight and spacing, with separate desktop, tablet and mobile sizes.
-* **Borders, radius and box shadows** on the card and its header.
-* **Section styling** for the header, sidebar and top background, plus the decorative shape colours some themes use.
-* **Icon styling** — contact icon sizes and social icon colours.
-* **Download button styling** — position, typography, colours, border, radius and padding.
-
-= Free and Pro at a glance =
-
-**In both versions:** the QR code, the downloadable vCard, all ten contact types with clickable actions, Schema.org output, shortcode and Elementor support, backgrounds, colours, spacing, entrance animations and the branding options.
-
-**Free gives you** five card layouts — Default, Minimal QR, Theme 1, Theme 2 and Theme 3.
-
-**Pro adds** five more layouts (Themes 4 to 8), fourteen industry card blocks, typography controls for every text element, borders, radius and box shadows, header and section styling, contact and social icon styling, and full styling for the download button.
-
-Everything in the free list stays free. Pro adds designs and styling depth on top of it.
+None of this is part of this plugin, whose block settings name the Pro additions in one line where they apply. Everything listed above under "Everything in this plugin is free" stays free, with or without Pro.
 
 [**Product page**](https://bplugins.com/products/business-card-block/) | [**Documentation**](https://bplugins.com/docs/business-card-block/) | [**Pricing**](https://bplugins.com/products/business-card-block/pricing) | [**Support**](https://bplugins.com/support/) | [**Live demos**](https://bblockswp.com/demo/business-card-all-demos/)
 
@@ -138,8 +130,8 @@ Everything in the free list stays free. Pro adds designs and styling depth on to
 
 = Using the shortcode =
 1. Go to **Business Cards** in the admin menu and create a card.
-2. Copy its shortcode from the **ShortCode** column, for example `[bcb id="12"]`.
-3. Paste it into any post, page or widget area — or call `echo do_shortcode( '[bcb id="12"]' );` in a template file.
+2. Copy its shortcode from the **ShortCode** column, for example `[business_card_block id="12"]`. The shorter `[bcb id="12"]` that earlier versions gave still works.
+3. Paste it into any post, page or widget area — or call `echo do_shortcode( '[business_card_block id="12"]' );` in a template file.
 
 = Using the Elementor widget =
 1. Edit a page with Elementor.
@@ -150,7 +142,7 @@ Everything in the free list stays free. Pro adds designs and styling depth on to
 
 = Do I need to know CSS? =
 
-No. Layouts, colours, spacing, backgrounds and animations are all set from the block sidebar.
+No. Layouts, colours, spacing, backgrounds and animations are all set from the block sidebar, and with Business Card Block Pro so are typography, borders and shadows.
 
 = What does the QR code contain? =
 
@@ -195,17 +187,69 @@ Post your question on the [support forum](https://wordpress.org/support/plugin/b
 4. Theme 1
 5. Theme 2
 6. Theme 3
-7. Theme 4 (Pro)
-8. Theme 5 (Pro)
-9. Theme 6 (Pro)
-10. Theme 7 (Pro)
-11. Theme 8 (Pro)
+7. Theme 4, in Business Card Block Pro
+8. Theme 5, in Business Card Block Pro
+9. Theme 6, in Business Card Block Pro
+10. Theme 7, in Business Card Block Pro
+11. Theme 8, in Business Card Block Pro
 12. Block settings — layout, QR code and contact methods
 13. Block settings — identity, photo and logo
-14. Block settings — colours and typography
+14. Block settings — colours, and typography from Business Card Block Pro
 15. Block settings — entrance animations
-16. The industry card blocks included with Pro
+16. The profession card blocks in Business Card Block Pro, a separate download
 17. Placing a card anywhere with its shortcode
+
+== External services ==
+
+Business Card Block works on your own server: the QR code and the vCard file are made by the plugin itself, and the card's icon font ships with it. It can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
+
+= Demo site (bblockswp.com) =
+Shows example cards. **Business Cards → Help & Demos → Demos** lists them, and each one opens on bblockswp.com, run by bPlugins, in a new browser tab. The screen itself loads nothing from there.
+
+* **When:** Only when you click a demo.
+* **Data sent:** Your browser opens the page, so the site receives your IP address, your browser details and your site's address as the referrer. Nothing else from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy Business Card Block Pro. The buy buttons on the **Pricing** and **Feature Comparison** tabs open the checkout in a new browser tab. The plugin loads no Freemius script for this.
+
+* **When:** Only when you click a buy button.
+* **Data sent:** The plan, number of sites and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address, your browser details and your site's address as the referrer.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
+
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com), Business Card Block Pro only =
+This plugin never loads Google Fonts. The Typography settings, where a Google font can be chosen, come with Business Card Block Pro, a separate download, which loads the chosen font from Google.
+
+* **When:** Only while Business Card Block Pro is active, when a page that shows a card with a Google font chosen in its Typography settings is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, their browser details and the site's address as the referrer.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+== Source code ==
+
+The JavaScript and CSS in `build/` are compiled. Their human-readable source is public, along with everything needed to build it:
+
+* **This plugin, this version:** [github.com/bPlugins/business-card-block, tag 2.2.1](https://github.com/bPlugins/business-card-block/tree/2.2.1) - `src/blocks/card/` holds the source of the Business Card block, `src/admin/` the Help & Demos and Business Cards screens, and `src/utils/` the code they share.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.2.0](https://github.com/bPlugins/bpl-tools/tree/v2.2.0)
+
+To build it yourself, with Node.js 18 or later:
+
+1. Clone [business-card-block](https://github.com/bPlugins/business-card-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C business-card-block checkout 2.2.1` and `git -C bpl-tools checkout v<version>`.
+2. In the `bpl-tools` folder run `npm install --legacy-peer-deps`. Its files resolve their own imports from its `node_modules`, and one of its dependencies still names React 17 as a peer.
+3. In the `business-card-block` folder run `npm install`, then `npm run build`. `npm start` rebuilds as you edit.
+
+The compiled files land in `build/`, the same files this plugin ships.
+
+= Third-party libraries =
+
+The plugin ships these, each under a licence compatible with the GPL:
+
+- **Font Awesome Free 7.3.1** - the card's icon font (`public/css/font-awesome.min.css` is its unmodified `css/all.min.css`; `public/webfonts/`). Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. [fontawesome.com/license/free](https://fontawesome.com/license/free)
+- **Font Awesome Free 6.5** - the Font Awesome set in the icon picker (`build/bpl-icons-fontawesome.js`), as SVG. Icons CC BY 4.0. [fontawesome.com/license/free](https://fontawesome.com/license/free)
+- **Bootstrap Icons 1.11** - all 2,050 icons, as the Bootstrap set in the icon picker (`build/bpl-icons-bootstrap.js`). MIT. [icons.getbootstrap.com](https://icons.getbootstrap.com/)
+- **Lucide** - a selection of 260 icons, as the Lucide set in the icon picker (`build/bpl-icons-lucid.js`). ISC. [lucide.dev/license](https://lucide.dev/license)
 
 == Other plugins by bPlugins ==
 
@@ -224,6 +268,51 @@ Post your question on the [support forum](https://wordpress.org/support/plugin/b
 [**bBlocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
 
 == Changelog ==
+
+= 2.2.1 - 10 December 2026 =
+* Tweak - Updated Font Awesome Free to 7.3.1, the latest release, which ships WOFF2 font files only, React Router to 7.18.7 and Immer to 11.2.14.
+* Tweak - The Help & Demos list marks the demos of designs that only Business Card Block Pro has with "(Pro)".
+* Tweak - A bookmark to the Help & Demos screen's address in earlier versions opens the screen instead of a "not allowed" message.
+* Tweak - Code added to the plugin's JavaScript hooks under their names before 2.2.0 (bcb.*) still runs.
+* Fix - Card sizes and colours written as calc(), clamp(), fit-content, hsl() with degrees or color-mix() show again, and an animation timing of 0 behaves as it did in 2.1.9.
+* Tweak - Deleting the plugin keeps the Blocks screen setting while Business Card Block Pro is installed, whatever its folder is called.
+* Tweak - No longer ships empty English translation files or unused dashboard styles.
+* Tweak - The readme has an Upgrade Notice and lists all eleven contact types.
+
+= 2.2.0 - 8 December 2026 =
+* Tweak - Nothing in this plugin checks for a licence or shows a locked setting. Themes 4 to 8, typography, borders and shadows, Theme 8's header styling, social icon styling, the download button's styling and the fourteen profession card blocks ship only in Business Card Block Pro, a separate download. Where the block settings have a Pro addition, they say so in one line.
+* Tweak - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.
+* Tweak - The Help & Demos screen loads nothing from another site. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing and Feature Comparison tabs come with their plan data instead of fetching it.
+* Tweak - Messages about the Pro version now describe what it adds.
+* Removed - The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none.
+* New - Deleting the plugin removes its cached QR codes, the Blocks screen setting and what earlier versions' opt-in screen stored. Your business cards are kept.
+* Tweak - The Font Awesome stylesheet is registered as business-card-block-font-awesome, so another plugin's copy of Font Awesome can no longer take its place.
+* Tweak - Updated Font Awesome Free to 6.7.2, with its smaller WOFF2 font files.
+* Tweak - The plugin's code names now share the business_card_block prefix: its constants, PHP namespace (BusinessCardBlock), hooks, AJAX action, script handles and browser globals. The shortcode is now [business_card_block]; [bcb] keeps working.
+* Tweak - A card post can hold any block, and the editor no longer locks the post once a card is in it. The shortcode shows everything in the card post.
+* Fix - A card that shows itself through a Shortcode block no longer repeats until the page fails.
+* Tweak - Style values saved with a card - colours, sizes, alignment and animation timing - are checked before they reach the page's CSS.
+* Removed - The Our Plugins screen.
+* Tweak - Panels that only Business Card Block Pro fills no longer appear in the block settings; one line in the Card panel says what Pro adds there.
+* Fix - The Start Now button on Help & Demos works when WordPress is installed in a subfolder.
+* Fix - The Elementor widget lists every card, not only the first 100.
+* Tweak - The Blocks screen setting stores only names of this plugin's blocks.
+* Tweak - The Getting Started steps are built without raw HTML, so a translation can only add bold or code formatting.
+* Tweak - The Help & Demos banner names the five card designs.
+* Tweak - The Business Cards list, the Help & Demos screen and the shortcode's "Copied" message can now be translated.
+* Tweak - The text of the shared bPlugins components on the block and the Help & Demos screen can now be translated.
+* Tweak - A walkthrough video on the Help & Demos screen opens on YouTube in a new tab instead of playing inside the screen.
+* Tweak - Icons and the QR code are checked before they are drawn, so only safe SVG markup reaches the page.
+* Tweak - The card's script on your site's pages no longer loads the block editor, so a page with a card loads less and no longer asks WordPress for the current user on every view.
+* Tweak - The readme lists every outside service the plugin can contact and the third-party libraries it ships, and links to the plugin's public source code with build steps.
+* Tweak - The plugin header now states the WordPress and PHP versions it needs (6.5 and 7.4), so WordPress will not activate it on an older PHP.
+* Fix - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.
+* Fix - A copy of the plugin without its compiled files, such as GitHub's source download, now shows a notice saying how to get the built plugin instead of stopping with a critical error on its screens.
+* Fix - Removed a debugging line that wrote the current admin screen to the error log on every admin page.
+* Removed - The Black Friday banner, sale page and plugin-row link.
+
+= 2.1.9 - 3 December 2026 =
+* New - A Black Friday sale banner on the Dashboard, a sale page and a sale link in the plugin's row on the Plugins screen. Removed again in 2.2.0.
 
 = 2.1.8 - 8 November 2026 =
 * Fix - The plugin dashboard can now be translated. Every heading, tab, step and button on the Welcome, Getting Started and Blocks screens was hard-coded English and could not be translated into any language.
@@ -264,7 +353,7 @@ Post your question on the [support forum](https://wordpress.org/support/plugin/b
 * New - Added "Minimal QR" card layout optimized for clean, QR-first visual presentation.
 * Fix - Security: Restricted shortcode rendering to prevent unauthorized access to draft, private, password-protected, or non-card post types.
 * Fix - Security: Enforced protocol allow-lists on social links to prevent cross-site scripting (XSS) via `javascript:` URIs.
-* Fix - Security: Server-side enforcement added for premium themes to prevent client-side paywall bypasses.
+* Fix - Security: A card's design is now checked on the server as well as in the editor.
 * Fix - Resolved RFC 2426 compliance issues in vCard exports (line folding, character escaping, structured fields, UTF-8 encoding).
 * Fix - Unified editor preview and frontend vCard generator to eliminate data mismatch issues.
 * Fix - Fixed an issue in industry blocks where setting panel text/link inputs wiped existing field values on open.
@@ -280,7 +369,7 @@ Post your question on the [support forum](https://wordpress.org/support/plugin/b
 
 = 2.1.2 - 29 June 2026 =
 * New: Add Short Code Support For All Child Blocks
-* Fix: enhance LicenseActivation with i18n, PHPDoc, and validation improvements
+* Fix: Improved translations, code documentation and input validation.
 
 = 2.1.1 - 24 June 2026 =
 * Improvement: Global Bug Fix: Added strict max character constraints (50-255 characters) to all inputs across all 15 blocks to prevent layout-breaking text.
@@ -335,3 +424,8 @@ Post your question on the [support forum](https://wordpress.org/support/plugin/b
 
 = 1.0.0 - 12 April 2022 =
 * Improvement: Initial Release.
+
+== Upgrade Notice ==
+
+= 2.2.1 =
+Removes the opt-in screen and the Black Friday banner, and checks a card's saved style values before they reach the page. The shortcode is now [business_card_block]; [bcb] keeps working, and saved cards are unchanged.

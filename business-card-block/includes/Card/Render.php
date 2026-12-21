@@ -15,7 +15,7 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB\Card;
+namespace BusinessCardBlock\Card;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -43,29 +43,17 @@ class Render {
 		$dom_id  = wp_unique_id( $prefix );
 		$wrapper = isset( $args['wrapper'] ) ? $args['wrapper'] : get_block_wrapper_attributes();
 
-		// Enforce the Pro gate before anything reaches the browser: a premium
-		// design on an unlicensed site is swapped for the default layout here,
-		// so the Pro theme name never appears in data-attributes at all.
-		$requested = isset( $attributes['theme'] ) ? $attributes['theme'] : '';
-		$allowed   = Themes::resolve( $requested );
-		$downgraded = ( '' !== $requested && $allowed !== $requested );
-
-		if ( $downgraded ) {
-			$attributes['theme'] = $allowed;
-		}
-
 		$model = Model::from_attributes( $attributes );
 
 		self::maybe_enqueue_font_awesome( $attributes );
 
-		$payload = self::payload( $model, $downgraded );
+		$payload = self::payload( $model );
 
 		$out = Schema::render( $model );
 
 		$out .= '<div ' . $wrapper // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped.
 			. ' id="' . esc_attr( $dom_id ) . '"'
-			. ' data-bcbIsPremium="' . esc_attr( bcbIsPremium() ) . '"'
-			. ' data-attributes="' . esc_attr( wp_json_encode( $attributes ) ) . '">';
+			. ' data-attributes="' . esc_attr( wp_json_encode( Model::style_safe( $attributes ) ) ) . '">';
 
 		// The payload rides inside the mount point as an inert JSON script.
 		// The view script reads it before React takes over the container, which
@@ -81,20 +69,13 @@ class Render {
 	 * Build everything the client needs that is cheaper to compute in PHP.
 	 *
 	 * @param array $model Normalised model.
-	 * @param bool  $downgraded Whether a Pro theme was swapped for the default.
 	 * @return array
 	 */
-	private static function payload( $model, $downgraded = false ) {
+	private static function payload( $model ) {
 		$payload = array(
 			'contacts' => self::contact_payload( $model ),
 			'links'    => ! empty( $model['links']['contacts'] ),
 		);
-
-		// Only someone who can edit the post is told why the design changed;
-		// visitors just see a working card.
-		if ( $downgraded && current_user_can( 'edit_posts' ) ) {
-			$payload['notice'] = __( 'This card was designed with a Pro theme. Showing the Default design until a Business Card Block Pro licence is active.', 'business-card-block' );
-		}
 
 		$vcard_enabled = ! empty( $model['features']['vcard']['enabled'] );
 		$qr            = isset( $model['features']['qr'] ) ? $model['features']['qr'] : array();
@@ -206,7 +187,7 @@ class Render {
 			return self::$qr_memo[ $key ];
 		}
 
-		$transient = 'bcb_qr_' . $key;
+		$transient = 'business_card_block_qr_' . $key;
 		$cached    = get_transient( $transient );
 
 		if ( is_string( $cached ) ) {
@@ -306,7 +287,7 @@ class Render {
 
 		foreach ( $attributes['contacts'] as $contact ) {
 			if ( ! empty( $contact['icon']['class'] ) ) {
-				wp_enqueue_style( 'fontAwesome' );
+				wp_enqueue_style( 'business-card-block-font-awesome' );
 				return;
 			}
 		}
